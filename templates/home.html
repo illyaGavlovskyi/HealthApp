@@ -1,0 +1,189 @@
+<!doctype html>
+<html>
+<head>
+    <title>HealthApp Dashboard</title>
+</head>
+<body>
+    <h1>HealthApp Dashboard</h1>
+
+    <h2>Recent workouts</h2>
+    <table border="1" cellpadding="4" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Exercise</th>
+                <th>Minutes</th>
+                <th>Calories burned</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for workout in workouts %}
+            <tr>
+                <td>{{ workout.workout_date.strftime("%Y-%m-%d %H:%M") }}</td>
+                <td>{{ workout.exercise_name }}</td>
+                <td>{{ workout.duration_min }}</td>
+                <td>{{ workout.calories_burned }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h3>Add workout</h3>
+    <form method="post">
+        <input type="hidden" name="form_type" value="workout" />
+
+        <label for="exercise_id">Exercise:</label>
+        <select name="exercise_id" id="exercise_id" required>
+            {% for exercise_id, exercise_name in exercise_options %}
+            <option value="{{ exercise_id }}">{{ exercise_name }}</option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <label for="duration_min">Duration in minutes:</label>
+        <input
+            type="number"
+            name="duration_min"
+            id="duration_min"
+            min="1"
+            step="1"
+            value="30"
+            required
+        />
+        <br><br>
+
+        <button type="submit">Save workout</button>
+    </form>
+
+    <hr />
+
+    <h2>Meals you have eaten</h2>
+    <table border="1" cellpadding="4" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Food</th>
+                <th>Meal type</th>
+                <th>Servings</th>
+                <th>Calories consumed</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for meal in meals %}
+            <tr>
+                <td>{{ meal.meal_date.strftime("%Y-%m-%d %H:%M") }}</td>
+                <td>{{ meal.food_name }}</td>
+                <td>{{ meal.meal_type or "" }}</td>
+                <td>{{ meal.servings }}</td>
+                <td>{{ meal.calories_consumed }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h3>Log a meal</h3>
+    <form method="post">
+        <input type="hidden" name="form_type" value="meal" />
+
+        <label for="food_id">Food:</label>
+        <select name="food_id" id="food_id" required>
+            {% for food_id, food_name in food_options %}
+            <option value="{{ food_id }}">{{ food_name }}</option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <label for="meal_type">Meal type:</label>
+        <input
+            type="text"
+            name="meal_type"
+            id="meal_type"
+            placeholder="breakfast, lunch, dinner"
+        />
+        <br><br>
+
+        <label for="servings">Servings:</label>
+        <input
+            type="number"
+            name="servings"
+            id="servings"
+            step="0.1"
+            min="0.1"
+            value="1.0"
+            required
+        />
+        <br><br>
+
+        <button type="submit">Save meal</button>
+    </form>
+
+    <hr />
+
+    <h2>Biometric log</h2>
+
+    <h3>New measurement</h3>
+    <form method="post">
+        <input type="hidden" name="form_type" value="biometric" />
+
+        <label for="weight_kg">Weight in kilograms:</label>
+        <input
+            type="number"
+            name="weight_kg"
+            id="weight_kg"
+            step="0.1"
+            min="1"
+            required
+        />
+        <br><br>
+
+        <label for="height_cm">Height in centimeters (optional):</label>
+        <input
+            type="number"
+            name="height_cm"
+            id="height_cm"
+            step="0.1"
+            min="50"
+            max="250"
+        />
+        <br><br>
+
+        <label for="resting_heart_rate">Resting heart rate (optional):</label>
+        <input
+            type="number"
+            name="resting_heart_rate"
+            id="resting_heart_rate"
+            min="30"
+            max="220"
+        />
+        <br><br>
+
+        <label for="notes">Notes:</label>
+        <input type="text" name="notes" id="notes" />
+        <br><br>
+
+        <button type="submit">Save biometric entry</button>
+    </form>
+
+    <h3>Recent measurements</h3>
+    <table border="1" cellpadding="4" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Weight (kg)</th>
+                <th>Height (cm)</th>
+                <th>Resting heart rate</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for biometric in biometrics %}
+            <tr>
+                <td>{{ biometric.record_date.strftime("%Y-%m-%d %H:%M") }}</td>
+                <td>{{ biometric.weight_kg }}</td>
+                <td>{{ biometric.height_cm }}</td>
+                <td>{{ biometric.resting_heart_rate }}</td>
+                <td>{{ biometric.notes }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
